@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modbus Frame Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Modbus Frame Builder</h1>
+        
+        <!-- Protocol Selection -->
+        <div class="section">
+            <h2>Step 1: Select Protocol</h2>
+            <div class="protocol-selector">
+                <button class="proto-btn active" data-protocol="ASCII">ASCII</button>
+                <button class="proto-btn" data-protocol="RTU">RTU</button>
+                <button class="proto-btn" data-protocol="TCP/IP">TCP/IP</button>
+            </div>
+        </div>
+
+        <!-- Configuration -->
+        <div class="section">
+            <h2>Step 2: Configure</h2>
+            <div class="form-group">
+                <label>Slave ID:</label>
+                <input type="number" id="slaveId" value="1" min="1" max="247">
+            </div>
+            <div class="form-group">
+                <label>Function Code:</label>
+                <select id="functionCode">
+                    <option value="3">03 - Read Holding Registers</option>
+                    <option value="4">04 - Read Input Registers</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Start Address:</label>
+                <input type="number" id="startAddress" value="0" min="0">
+            </div>
+            <div class="form-group">
+                <label>Quantity:</label>
+                <input type="number" id="quantity" value="1" min="1">
+            </div>
+        </div>
+
+        <!-- Build Button -->
+        <div class="section">
+            <button id="buildBtn" class="btn btn-build">Build & Send Frame</button>
+        </div>
+
+        <!-- Frame Display -->
+        <div class="section">
+            <h2>Generated Frame</h2>
+            <div id="frameTable" class="frame-table-container">
+                Frame table will appear here
+            </div>
+        </div>
+
+        <!-- Breakdown -->
+        <div class="section">
+            <h2>Frame Breakdown</h2>
+            <div id="breakdown" class="breakdown-box">
+                Breakdown will appear here
+            </div>
+        </div>
+
+        <!-- Checksum -->
+        <div class="section">
+            <h2>Checksum</h2>
+            <div id="checksumDisplay" class="checksum-box">
+                Checksum will appear here
+            </div>
+        </div>
+
+        <!-- Response -->
+        <div class="section">
+            <h2>Response</h2>
+            <div id="responseDisplay" class="response-display">
+                Response will appear here
+            </div>
+        </div>
+
+        <!-- Log -->
+        <div class="section">
+            <h2>Log</h2>
+            <div id="log" class="log"></div>
+            <button id="clearLog" class="btn btn-secondary">Clear Log</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
